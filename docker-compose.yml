@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # --- Redis (Vẫn giữ local cho dev nếu cần, hoặc bỏ qua nếu Railway dùng Redis riêng) ---
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: crm_redis
+  #   restart: always
+  #   ports:
+  #     - "6380:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   command: redis-server --save 60 1 --loglevel warning
+
+  # --- Backend ---
+  backend:
+    build:
+      context: ./backend
+    image: jpatrickconeye/crm-backend:latest
+    container_name: crm_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      # MONGO_URI sẽ được lấy từ file .env hoặc biến môi trường của Railway
+    # depends_on:
+    #   - redis
+
+  # --- Frontend ---
+  frontend:
+    build:
+      context: ./frontend
+    image: jpatrickconeye/crm-frontend:latest
+    container_name: crm_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  redis_data:
