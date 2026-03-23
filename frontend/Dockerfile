@@ -1,3 +1,9 @@
+# ============================================================
+# ⚠️ CHÚ Ý: FILE NÀY KHÔNG ĐƯỢC DÙNG KHI DEPLOY LÊN VERCEL
+# Vercel có quy trình build riêng của mình. 
+# File này chỉ dành cho việc đóng gói Docker image hoặc Deploy lên VPS/Railway.
+# ============================================================
+
 # Stage 1: Build the Vite React app
 FROM node:20-alpine AS builder
 

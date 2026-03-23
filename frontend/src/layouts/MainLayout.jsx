@@ -69,7 +69,9 @@ export default function MainLayout() {
       <aside className="w-64 border-r bg-card/50 backdrop-blur-xl flex flex-col h-full shrink-0">
         <div className="p-6">
           <div className="flex items-center gap-3 px-2">
-            <h1 className="font-bold text-xl tracking-tight">CRM Lightweight</h1>
+            <h1 className="font-bold text-xl tracking-tight">
+              {import.meta.env.VITE_APP_NAME || 'CRM Lightweight'}
+            </h1>
           </div>
         </div>
 
